@@ -176,7 +176,7 @@ class RoulettePopup : public geode::Popup {
         auto req = web::WebRequest();
         req.userAgent("");
         req.header("Content-Type", "application/x-www-form-urlencoded");
-        req.timeout(std::chrono::seconds(15));
+        req.timeout(asp::Duration::fromSecs(15));
         req.bodyString(body);
         m_request.spawn(
             req.post("https://www.boomlings.com/database/getGJLevels21.php"),
